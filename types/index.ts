@@ -21,3 +21,8 @@ export interface Room {
   members: User[];
   createdAt: string;
 }
+
+export interface AuthResponse {
+  token: string;
+  user: User;
+}
