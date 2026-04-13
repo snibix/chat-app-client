@@ -46,9 +46,10 @@ function LoginPage() {
           Connectez-vous pour commencer a parler avec vos amis
         </CardDescription>
       </CardHeader>
-      <CardContent>
-        {error && <p className="text-red-500 text-sm text-center">{error}</p>}
-        <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <CardContent>
+          {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+
           <div className="flex flex-col gap-4">
             <div className="grid gap-2">
               <Label htmlFor="email" className="text-lg">
@@ -83,20 +84,20 @@ function LoginPage() {
               </Link>
             </div>
           </div>
-        </form>
-      </CardContent>
-      <CardFooter className="flex-col gap-2 pointer">
-        <Button
-          type="submit"
-          className="w-full cursor-pointer bg-cyan-700"
-          disabled={isLoading}
-        >
-          {isLoading ? "Connexion..." : "Connexion"}
-        </Button>
-        <Button className="bg-sky-600 w-full">
-          <Link href={"/auth/register"}>Inscription</Link>
-        </Button>
-      </CardFooter>
+        </CardContent>
+        <CardFooter className="flex-col gap-2 pointer">
+          <Button
+            type="submit"
+            className="w-full cursor-pointer bg-cyan-700"
+            disabled={isLoading}
+          >
+            {isLoading ? "Connexion..." : "Connexion"}
+          </Button>
+          <Button className="bg-sky-600 w-full">
+            <Link href={"/auth/register"}>Inscription</Link>
+          </Button>
+        </CardFooter>
+      </form>
     </Card>
   );
 }
